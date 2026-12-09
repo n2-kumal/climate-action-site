@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Climate Action</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 30a13 9 0 0 1 26 0z' fill='%23e8691b'/%3E%3Cpath d='M16 22V11M16 11V2M16 11l8 5M16 11l-8 5' stroke='%23999' stroke-width='3'/%3E%3C/svg%3E">
+<meta name="description" content="A scroll-driven 3D story about UN Goal 13, climate action.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/wdth.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/chakra-petch@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/chakra-petch@5/600.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div id="glow"></div><canvas id="hex" aria-hidden="true"></canvas>
+<canvas id="earth" tabindex="0" role="img" aria-label="3D Earth made of glowing dots. It glows hotter and breaks apart as temperature rises. Arrow keys turn it."></canvas>
+<canvas id="hud" aria-hidden="true"></canvas>
+<canvas id="lake" aria-hidden="true"></canvas><canvas id="melt" aria-hidden="true"></canvas><canvas id="forest" aria-hidden="true"></canvas><canvas id="tunnel" aria-hidden="true"></canvas><canvas id="skyline" aria-hidden="true"></canvas><canvas id="data" aria-hidden="true"></canvas>
+<div id="grain"></div>
+<header><a href="#start" class="logo"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 30a13 9 0 0 1 26 0z" fill="#e8691b"/><path d="M16 22V11" stroke="currentColor" stroke-width="2.5"/><path class="blades" d="M16 11V1.500M16 11l8 4.700M16 11l-8 4.700" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/></svg>Climate Action</a><span id="top"></span></header>
+<button id="mute" aria-pressed="false" aria-label="Turn sound on" title="Sound off"><i></i><i></i><i></i><i></i></button>
+<nav aria-label="Chapters"><a href="#start">Start</a><a href="#record">Record</a><a href="#place">Places</a><a href="#lake-chapter">Lake</a><a href="#melt-chapter">Melt</a><a href="#tunnel-chapter">Tunnel</a><a href="#data-chapter">Data</a><a href="#live" data-extra>Live</a><a href="#evidence">Evidence</a><a href="#forest-chapter">Forest</a><a href="#goal">Goal 13</a><a href="#action">Action</a><a href="#solve" data-extra>Solutions</a><a href="#future">2100</a><a href="#act">Act</a><a href="#sources">Sources</a></nav>
+<main>
+<section id="start"><div class="hold"><div id="hello"><h1>Climate<br>Action</h1><p id="typed"><span class="sr">Cut emissions. Protect forests. Use clean power. Prepare for disasters. Act together.</span><b aria-hidden="true"></b></p><p class="lead">UN Goal 13 asks the whole world to act. Scroll to see why.</p></div><h2 class="mid" id="title">One planet. No spare.</h2><h2 class="mid" id="core">We all live<br>inside this.</h2><i id="cue" aria-hidden="true"></i></div></section>
+<section id="record"><div class="hold"><div class="panel">
+  <h2 class="type rise">Every year we kept count.</h2>
+  <div class="readout"><p class="year" id="label">1880</p><p class="big" id="temp"></p><p>compared with the 1880–1920 average, in °C</p><small><a target="_blank" rel="noopener" href="https://datahub.io/core/global-temp">NASA GISTEMP, via DataHub</a></small></div>
+  <div><label for="year">Drag through the years</label><input id="year" type="range" min="1880" max="2025" value="1880"></div>
+  <div class="row"><button id="play">Play 146 years</button><button id="sound" aria-pressed="false">Sound: off</button></div>
+</div></div></section>
+<section id="place"><div class="panel">
+  <h2 class="type rise">Was it always this warm here?</h2><div class="row" id="cities"></div>
+  <div class="result" id="placeText" aria-live="polite">Choose a city. We’ll fetch its weather now and compare this time of year with the 1950s.</div>
+</div></section>
+<section id="lake-chapter" class="scenic"><div class="hold">
+<div class="scene"><p class="words">A graph says the world is 1.4 degrees warmer.</p></div>
+<div class="scene right"><p class="words">A lake says it froze, or it didn’t.</p></div>
+<div class="scene"><div class="duo"><p class="words">7.5 against 6.6</p><div><p class="lead">People rated climate change’s impact 7.5 out of 10 when shown yes-or-no data, like whether a lake froze each winter. With a temperature graph, it was 6.6.</p><small><a target="_blank" rel="noopener" href="https://newsroom.ucla.edu/stories/climate-change-apathy-how-to-break-through">Liu and Dubey’s study, in Hewitt (2025)</a></small></div></div></div>
+</div></section>
+<section id="melt-chapter" class="scenic"><div class="hold">
+<div class="scene"><p class="words">The ice is leaving.</p></div>
+<div class="scene right"><p class="words">Eight of the ten worst years for glaciers have come since 2016.</p><small><a target="_blank" rel="noopener" href="https://wmo.int/news/media-centre/earths-climate-swings-increasingly-out-of-balance">World Meteorological Organization (2026)</a></small></div>
+<div class="scene"><p class="words">The sea is already 11 cm higher than in 1993.</p><small><a target="_blank" rel="noopener" href="https://wmo.int/news/media-centre/earths-climate-swings-increasingly-out-of-balance">World Meteorological Organization (2026)</a>. The melting and rising water shown here are sped up.</small></div>
+</div></section>
+<section id="tunnel-chapter" class="scenic"><div class="hold"><div class="scene" id="tnote"><div class="duo"><p class="sr" id="tunnelYear">1882</p><div><p class="lead" id="tunnelSay"></p><small>Sources: <a target="_blank" rel="noopener" href="https://interactive.carbonbrief.org/coal-phaseout-UK/">Carbon Brief</a> (coal), <a target="_blank" rel="noopener" href="https://www.renewableuk.com/media/xyubzj4o/wind-energy-facts-and-figures-brochure-august-2025-final-digital.pdf">RenewableUK</a> (wind), <a target="_blank" rel="noopener" href="https://carbonbrief.org/unep-opportunity-has-been-lost-to-meet-1-5c-warming-limit-without-overshoot">UNEP via Carbon Brief</a> (2050), <a target="_blank" rel="noopener" href="https://www.unfccc.int/most-requested/key-aspects-of-the-paris-agreement">UNFCCC</a> (Paris), <a target="_blank" rel="noopener" href="https://sdgs.un.org/goals/goal13">UN</a> (2030)</small></div></div></div></div></section>
+<section id="data-chapter" class="scenic"><div class="hold">
+<div class="scene"><p class="words">Every dot is one year since 1880.</p><p class="lead">Fly through them. The further a dot is from the centre, the hotter that year was.</p><small><a target="_blank" rel="noopener" href="https://datahub.io/core/global-temp">NASA GISTEMP, via DataHub</a>, compared with the 1880–1920 average. Point at a mark to see its year.</small></div>
+<div class="scene right"><p class="words">Grey was cooler. Orange is hotter.</p><small><a target="_blank" rel="noopener" href="https://datahub.io/core/global-temp">NASA GISTEMP, via DataHub</a>, compared with the 1880–1920 average. Point at a mark to see its year.</small></div>
+<div class="scene"><p class="words">Stand them up and watch the climb.</p><small><a target="_blank" rel="noopener" href="https://datahub.io/core/global-temp">NASA GISTEMP, via DataHub</a>, compared with the 1880–1920 average. Point at a mark to see its year.</small></div>
+<div class="scene right"><p class="words">Rank them. The 11 hottest are the last 11.</p><small><a target="_blank" rel="noopener" href="https://datahub.io/core/global-temp">NASA GISTEMP, via DataHub</a>, compared with the 1880–1920 average. Point at a mark to see its year.</small></div>
+</div></section>
+<section id="live"><canvas id="liveArt" aria-hidden="true"></canvas>
+<div class="liveTop"><h2 class="type rise">The world, right now.</h2><p class="liveBar"><span id="liveStatus" aria-live="polite">Fetching live data…</span><button id="liveAgain">Refresh</button></p></div>
+<div id="spots" role="group" aria-label="Choose a city"></div>
+<div class="liveEnd"><div id="cityNow"></div><div id="liveSay"></div><small>Live data: <a target="_blank" rel="noopener" href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0). Turbines turn faster where it’s windier. Bright land is in daylight. Point at a city, or tap it.</small></div></section>
+<section id="evidence"><div class="split"><div class="stick"><h2 class="type rise">The evidence is in.</h2><p>Four measurements, and one gap we still have to close.</p></div><div>
+<article class="ev fade fl"><p class="giant" data-count>33.8%</p><div><p>Renewables made this much of the world’s electricity in 2025. They passed coal for the first time in 100 years.</p><small><a target="_blank" rel="noopener" href="https://ember-energy.org/latest-insights/global-electricity-review-2026/2025-in-review/">Ember (2026)</a></small></div></article>
+<article class="ev fade fr"><p class="giant" data-count>2 million years</p><div><p>That’s how long it’s been since the air held this much carbon dioxide.</p><small><a target="_blank" rel="noopener" href="https://wmo.int/news/media-centre/earths-climate-swings-increasingly-out-of-balance">World Meteorological Organization (2026)</a></small></div></article>
+<article class="ev fade fl"><p class="giant" data-count>9 in a row</p><div><p>The ocean has set a new heat record in each of the past nine years.</p><small><a target="_blank" rel="noopener" href="https://wmo.int/news/media-centre/earths-climate-swings-increasingly-out-of-balance">World Meteorological Organization (2026)</a></small></div></article>
+<article class="ev fade fr"><p class="giant" data-count>123 million</p><div><p>The average number of people affected by disasters each year from 2015 to 2024.</p><small><a target="_blank" rel="noopener" href="https://sdgs.un.org/goals/goal13">United Nations (2026)</a></small></div></article>
+<article class="gap fade"><p>The cut in emissions we need by 2035, and the cut we’ve promised</p><div class="bars"><div class="bar" style="--v:100%"><b>45%</b>needed</div><div class="bar grey" style="--v:33.3%"><b>11–15%</b>promised</div></div><small><a target="_blank" rel="noopener" href="https://carbonbrief.org/unep-opportunity-has-been-lost-to-meet-1-5c-warming-limit-without-overshoot">UNEP, in Dunne, Viglione and McSweeney (2026)</a>. Compared with 2025 emissions. Needed for the lowest possible overshoot of 1.5°C.</small></article></div></div></section>
+<section id="forest-chapter" class="scenic"><div class="hold">
+<div class="scene"><p class="words">Forests breathe in the carbon our engines breathe out.</p></div>
+<div class="scene right"><p class="words">Now fire burns twice as much forest as it did 20 years ago.</p><small><a target="_blank" rel="noopener" href="https://www.wri.org/insights/global-trends-forest-fires">MacCarthy et al. (2026)</a>, by tree cover burned</small></div>
+<div class="scene"><p class="words">But in 2025, tropical rainforest loss fell 36%. Action works.</p><small><a target="_blank" rel="noopener" href="https://www.wri.org/news/release-tropical-rainforest-loss-drops-36-2025-fires-threaten-global-progress">World Resources Institute (2026)</a>, compared with 2024’s record. Led by Brazil. Still 46% higher than a decade ago.</small></div>
+</div></section>
+<section id="goal"><div class="portal"><div class="win" aria-hidden="true"><b id="thirteen">13</b></div></div>
+<div class="saying"><p>UN Goal</p><p class="sr">13</p><p>Take urgent action</p></div>
+<div class="targets"><h2 class="type rise">Five targets, in plain words</h2><ol>
+<li class=""><i>13.1</i><b class="type rise">Protect people</b><span>Help every country cope with climate disasters.</span></li>
+<li class=""><i>13.2</i><b class="type rise">Plan for it</b><span>Put climate action into every national plan.</span></li>
+<li class="ours"><i>13.3</i><b class="type rise">Teach it</b><span>Help everyone understand climate change. That’s what this site is for.</span></li>
+<li class=""><i>13.a</i><b class="type rise">Pay for it</b><span>Richer countries fund poorer ones: at least $300 billion a year by 2035.</span></li>
+<li class=""><i>13.b</i><b class="type rise">Include everyone</b><span>Support the countries and communities most at risk.</span></li>
+</ol><small><a target="_blank" rel="noopener" href="https://sdgs.un.org/goals/goal13">United Nations (2026)</a></small></div></section>
+<section id="action"><h2 class="type rise">Action already looks like this.</h2>
+<article class="story"><figure class="shot"><img src="images/wind.jpg" alt="A row of white wind turbines reflected in calm blue sea"></figure><div class="tell"><h3 class="type rise">Use the wind</h3><p class="lead">Wind farms turn moving air into electricity without burning anything.</p><p class="where">Offshore turbines at Middelgrunden, Denmark</p><small>Photo: <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Middelgrunden_wind_farm_2009-07-01_edit_filtered.jpg">Kim Hansen, CC BY-SA 3.0</a></small></div></article>
+<article class="story"><figure class="shot"><img src="images/solar.jpg" alt="A long row of solar panels in a green field"></figure><div class="tell"><h3 class="type rise">Catch the sun</h3><p class="lead">Panels and crops can share the same farm, so land does two jobs.</p><p class="where">Solar panels on a farm in the United States</p><small>Photo: <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Photovoltaic_Panels_Reap_Solar_Energy_on_Farms_%2820240809-USDA-RD-DCK-0327%29.jpg">USDA, public domain</a></small></div></article>
+<article class="story"><figure class="shot"><img src="images/planting.jpg" alt="Two hands pressing a young mangrove into wet soil"></figure><div class="tell"><h3 class="type rise">Plant it back</h3><p class="lead">Mangroves store carbon and soften storm waves along the coast.</p><p class="where">Mangrove planting on Simariki Island</p><small>Photo: <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Mangrove_tree_planting_at_Simariki_Island_04.jpg">Aristorkle, CC BY-SA 4.0</a></small></div></article>
+<article class="story"><figure class="shot"><img src="images/trams.jpg" alt="Two electric trams side by side at a station"></figure><div class="tell"><h3 class="type rise">Share the ride</h3><p class="lead">One full tram takes a lot of cars off the road.</p><p class="where">Electric trams in Nottingham</p><small>Photo: <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:NET_trams_at_Nottingham_station_-_geograph.org.uk_-_6436904.jpg">Chris Morgan, CC BY-SA 2.0</a></small></div></article>
+<article class="story"><figure class="shot"><img src="images/barrier.jpg" alt="The curved steel hoods of the Thames Barrier"></figure><div class="tell"><h3 class="type rise">Stop the flood</h3><p class="lead">Cutting emissions isn’t enough alone. Cities also have to adapt.</p><p class="where">The Thames Barrier protects London from flooding</p><small>Photo: <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:London_MMB_%C2%BB120_Thames_Barrier.jpg">mattbuck, CC BY-SA 4.0</a></small></div></article>
+<article class="story"><figure class="shot"><img src="images/placard.jpg" alt="A bright orange placard reading: We listen to the planet but they won’t listen to us"></figure><div class="tell"><h3 class="type rise">Speak up</h3><p class="lead">Governments move faster when people make it clear they’re watching.</p><p class="where">Global Climate Strike, London, 2019</p><small>Photo: <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Global_Climate_Strike_20_09_2019_-_09_%2848764494358%29.jpg">Garry Knight, CC0</a></small></div></article>
+</section>
+<section id="solve"><div class="solveTop"><h2 class="type rise">Every problem here has a solution.</h2><div class="row" id="fixTabs" role="group" aria-label="Choose a topic"></div></div>
+<div class="line" aria-hidden="true"><i>‹ ›</i></div>
+<div class="sides"><div class="side bad"><h3>Problem</h3><div id="problem" aria-live="polite"></div></div><div class="side good"><h3>Solution</h3><div id="solution" aria-live="polite"></div></div></div>
+<label class="drag">Drag to compare<input id="wipe" type="range" min="4" max="96" value="50" aria-label="Compare the polluted and clean city"></label></section>
+<section id="future"><div class="panel">
+  <h2 class="type rise">Choose 2100.</h2><div class="stack row" id="futures"></div>
+  <div class="result" id="futureText" aria-live="polite"><p class="lead">Four paths from the UN’s latest report. Pick one and watch the air over this imagined city change.</p></div>
+</div></section>
+<section id="act"><div class="panel">
+  <div><h2 class="type rise">Take the “un” out of unsustainable.</h2></div>
+  <div><p class="lead" style="margin-bottom:18px">Pick one thing to push for. It’s saved on this device.</p><div class="stack row" id="pledges"></div><p id="pledgeText" aria-live="polite" style="margin-top:14px"></p></div>
+</div>
+<p class="finale" id="finale"><span class="un">un</span>sustainable</p>
+<small><a href="#sources">See all sources</a></small>
+</section>
+<section id="sources"><h2 class="type rise">Sources</h2><p class="lead">Every fact, photo and dataset on this site, with a link to check it.</p>
+<div class="srcs"><h3>Climate evidence</h3><ul>
+<li><a target="_blank" rel="noopener" href="https://wmo.int/news/media-centre/earths-climate-swings-increasingly-out-of-balance"><span class="who">World Meteorological Organization (2026)</span><span class="what">Earth’s climate swings increasingly out of balance</span><span class="dom">wmo.int</span></a><span class="used">Melt, Evidence</span></li>
+<li><a target="_blank" rel="noopener" href="https://sdgs.un.org/goals/goal13"><span class="who">United Nations (2026)</span><span class="what">Goal 13</span><span class="dom">sdgs.un.org</span></a><span class="used">Goal 13, Evidence</span></li>
+<li><a target="_blank" rel="noopener" href="https://unep.org/en/publications/report/emissions-gap-report-2026"><span class="who">United Nations Environment Programme (2026)</span><span class="what">Emissions Gap Report 2026</span><span class="dom">unep.org</span></a><span class="used">2100, Evidence</span></li>
+<li><a target="_blank" rel="noopener" href="https://carbonbrief.org/unep-opportunity-has-been-lost-to-meet-1-5c-warming-limit-without-overshoot"><span class="who">Dunne, D., Viglione, G. and McSweeney, R. (2026)</span><span class="what">UNEP: Opportunity has ‘been lost’ to meet 1.5C warming limit without ‘overshoot’</span><span class="dom">carbonbrief.org</span></a><span class="used">2100, Evidence, Tunnel</span></li>
+<li><a target="_blank" rel="noopener" href="https://ember-energy.org/latest-insights/global-electricity-review-2026/2025-in-review/"><span class="who">Ember (2026)</span><span class="what">Global Electricity Review 2026: 2025 in review</span><span class="dom">ember-energy.org</span></a><span class="used">Evidence, Tunnel, Solutions</span></li>
+<li><a target="_blank" rel="noopener" href="https://ember-energy.org/countries-and-regions/world/"><span class="who">Ember (2026)</span><span class="what">World</span><span class="dom">ember-energy.org</span></a><span class="used">Solutions</span></li>
+<li><a target="_blank" rel="noopener" href="https://www.un.org/sites/un2.un.org/files/fastfacts_transport-april-23.pdf"><span class="who">United Nations (2023)</span><span class="what">Fast facts: climate and transport</span><span class="dom">un.org</span></a><span class="used">Solutions</span></li>
+<li><a target="_blank" rel="noopener" href="https://www.wri.org/insights/global-trends-forest-fires"><span class="who">MacCarthy, J. et al. (2026)</span><span class="what">The Latest Data Confirms: Forest Fires Are Getting Worse</span><span class="dom">wri.org</span></a><span class="used">Forest</span></li>
+<li><a target="_blank" rel="noopener" href="https://www.wri.org/news/release-tropical-rainforest-loss-drops-36-2025-fires-threaten-global-progress"><span class="who">World Resources Institute (2026)</span><span class="what">Tropical Rainforest Loss Drops 36% in 2025, but Fires Threaten Global Progress</span><span class="dom">wri.org</span></a><span class="used">Forest</span></li>
+</ul></div>
+<div class="srcs"><h3>History and design research</h3><ul>
+<li><a target="_blank" rel="noopener" href="https://interactive.carbonbrief.org/coal-phaseout-UK/"><span class="who">Carbon Brief (no date)</span><span class="what">Q&amp;A: How the UK became the first G7 country to phase out coal power</span><span class="dom">interactive.carbonbrief.org</span></a><span class="used">Tunnel</span></li>
+<li><a target="_blank" rel="noopener" href="https://orsted.com/en/Our-business/Offshore-wind/Market-expansion"><span class="who">Ørsted (no date)</span><span class="what">Market expansion</span><span class="dom">orsted.com</span></a><span class="used">Tunnel</span></li>
+<li><a target="_blank" rel="noopener" href="https://www.unfccc.int/most-requested/key-aspects-of-the-paris-agreement"><span class="who">UNFCCC (no date)</span><span class="what">Key aspects of the Paris Agreement</span><span class="dom">unfccc.int</span></a><span class="used">Tunnel</span></li>
+<li><a target="_blank" rel="noopener" href="https://newsroom.ucla.edu/stories/climate-change-apathy-how-to-break-through"><span class="who">Hewitt, A. (2025)</span><span class="what">UCLA study: How to break through climate apathy</span><span class="dom">newsroom.ucla.edu</span></a><span class="used">Lake</span></li>
+<li><a target="_blank" rel="noopener" href="https://www.reading.ac.uk/en/planet/climate-resources/climate-stripes"><span class="who">University of Reading (no date)</span><span class="what">What are the stripes?</span><span class="dom">reading.ac.uk</span></a><span class="used">Data</span></li>
+</ul></div>
+<div class="srcs"><h3>Data and code</h3><ul>
+<li><a target="_blank" rel="noopener" href="https://datahub.io/core/global-temp"><span class="who">DataHub (no date)</span><span class="what">Global Temperature Time Series (NASA GISTEMP)</span><span class="dom">datahub.io</span></a><span class="used">Record, Data</span></li>
+
+<li><a target="_blank" rel="noopener" href="https://open-meteo.com/"><span class="who">Open-Meteo (no date)</span><span class="what">Free Weather API (CC BY 4.0)</span><span class="dom">open-meteo.com</span></a><span class="used">Places, Live</span></li>
+<li><a target="_blank" rel="noopener" href="https://threejs.org/"><span class="who">Three.js</span><span class="what">3D library, version 0.160.0</span><span class="dom">threejs.org</span></a><span class="used">Earth</span></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/vasturiano/three-globe"><span class="who">three-globe</span><span class="what">Land map</span><span class="dom">github.com</span></a><span class="used">Earth</span></li>
+</ul></div>
+<div class="srcs"><h3>Photos, all cropped</h3><ul>
+<li><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Middelgrunden_wind_farm_2009-07-01_edit_filtered.jpg"><span class="who">Kim Hansen, CC BY-SA 3.0</span><span class="what">Offshore turbines at Middelgrunden, Denmark</span><span class="dom">commons.wikimedia.org</span></a><span class="used">Use the wind</span></li>
+<li><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Photovoltaic_Panels_Reap_Solar_Energy_on_Farms_%2820240809-USDA-RD-DCK-0327%29.jpg"><span class="who">USDA, public domain</span><span class="what">Solar panels on a farm in the United States</span><span class="dom">commons.wikimedia.org</span></a><span class="used">Catch the sun</span></li>
+<li><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Mangrove_tree_planting_at_Simariki_Island_04.jpg"><span class="who">Aristorkle, CC BY-SA 4.0</span><span class="what">Mangrove planting on Simariki Island</span><span class="dom">commons.wikimedia.org</span></a><span class="used">Plant it back</span></li>
+<li><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:NET_trams_at_Nottingham_station_-_geograph.org.uk_-_6436904.jpg"><span class="who">Chris Morgan, CC BY-SA 2.0</span><span class="what">Electric trams in Nottingham</span><span class="dom">commons.wikimedia.org</span></a><span class="used">Share the ride</span></li>
+<li><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:London_MMB_%C2%BB120_Thames_Barrier.jpg"><span class="who">mattbuck, CC BY-SA 4.0</span><span class="what">The Thames Barrier protects London from flooding</span><span class="dom">commons.wikimedia.org</span></a><span class="used">Stop the flood</span></li>
+<li><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Global_Climate_Strike_20_09_2019_-_09_%2848764494358%29.jpg"><span class="who">Garry Knight, CC0</span><span class="what">Global Climate Strike, London, 2019</span><span class="dom">commons.wikimedia.org</span></a><span class="used">Speak up</span></li>
+</ul></div>
+<small>Web pages accessed 8 December 2026. The scenes are artistic, not a forecast. Typefaces: Archivo, Chakra Petch. Built with AI assistance (Claude).</small></section>
+</main>
+<p id="msg" hidden></p>
+<!-- JavaScript: loaded in order, 01 first -->
+<script src="js/01-data.js"></script>
+<script src="js/02-text.js"></script>
+<script src="js/03-scroll.js"></script>
+<script src="js/04-sound.js"></script>
+<script src="js/05-choices.js"></script>
+<script src="js/06-honeycomb.js"></script>
+<script src="js/07-lake.js"></script>
+<script src="js/08-forest.js"></script>
+<script src="js/09-ice.js"></script>
+<script src="js/10-city.js"></script>
+<script src="js/11-scenes.js"></script>
+<script src="js/12-tunnel.js"></script>
+<script src="js/13-chart.js"></script>
+<script src="js/14-live.js"></script>
+<script src="js/15-earth.js"></script>
+<script src="js/16-start.js"></script>
+</body>
+</html>
